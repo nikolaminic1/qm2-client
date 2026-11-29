@@ -20,7 +20,7 @@ export const Home: React.FC = () => {
         <div className="absolute -bottom-10 left-0 w-[280px] sm:w-[600px] h-[280px] sm:h-[600px] bg-slate-100/60 rounded-full blur-3xl" />
       </div>
 
-      {/* Header update */}
+      {/* Header updat  e */}
       <header className="relative w-full max-w-7xl mx-auto px-6 py-6 sm:py-8 flex items-center justify-between z-10">
         <div className="flex items-center gap-3">
           <img src={logo} className="w-[70px] h-[70px]" />
