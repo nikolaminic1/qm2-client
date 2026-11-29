@@ -233,6 +233,36 @@
   dependencies:
     "@tybys/wasm-util" "^0.10.3"
 
+"@netlify/edge-functions@^3.0.6":
+  version "3.0.8"
+  resolved "https://registry.npmjs.org/@netlify/edge-functions/-/edge-functions-3.0.8.tgz#1ee180f9d5126cf3a49f252b60f03551ee9184fb"
+  integrity sha512-ml1oCDsRTTRmZS2nUj8XRD1b6+foEiZT3lPk7qQ4nv/jnxylHJ20ooPzPDH+cJmGjXFrMeR14/91W1o6D2ftBg==
+  dependencies:
+    "@netlify/types" "2.8.0"
+
+"@netlify/functions@^5.2.0":
+  version "5.3.0"
+  resolved "https://registry.npmjs.org/@netlify/functions/-/functions-5.3.0.tgz#1127daca7fd82073d17d6e01343da3ffe7f4675c"
+  integrity sha512-FP+xCoZMkMOUsKa4UdG/oiK/2md1/TxuXvqqieaMVMgDbFFMaHI8h0oHCViUY73kPbKV6HyzayaSXGYXKpBSoQ==
+  dependencies:
+    "@netlify/types" "2.8.0"
+
+"@netlify/types@2.8.0":
+  version "2.8.0"
+  resolved "https://registry.npmjs.org/@netlify/types/-/types-2.8.0.tgz#50832cc34ee6173d1c9efb35b09b84b17df603cc"
+  integrity sha512-8/g0Pt6y6wXj5Ia5eeYLiXhRfWeqZXGXpGFeCiiQdUOem+FPtXdA4+YdGxqzWc7D0AvptKSO01KGeeVWHSu8Kg==
+
+"@netlify/vite-plugin-react-router@^4.0.0":
+  version "4.0.0"
+  resolved "https://registry.npmjs.org/@netlify/vite-plugin-react-router/-/vite-plugin-react-router-4.0.0.tgz#114b54561d4acf7a2e275b6dfce438492753c07d"
+  integrity sha512-lwmeOwVm35yyM4w7piWPt+LAHnwt3IhpZfQ3MJGyFBk2kxh7ILBnFMMesoWc1hdj2owdsq0qhnX1wkpcrEjX3g==
+  dependencies:
+    "@netlify/edge-functions" "^3.0.6"
+    "@netlify/functions" "^5.2.0"
+    "@remix-run/node-fetch-server" "^0.13.0"
+    isbot "^5.1.25"
+    tinyglobby "^0.2.10"
+
 "@oxc-project/types@=0.156.0":
   version "0.156.0"
   resolved "https://registry.npmjs.org/@oxc-project/types/-/types-0.156.0.tgz#00e35b1ead490d81b4c7fe1dbfe35fc55e89c5e6"
@@ -294,6 +324,11 @@
     express "^5.2.1"
     morgan "^1.10.1"
     source-map-support "^0.5.21"
+
+"@remix-run/node-fetch-server@^0.13.0":
+  version "0.13.3"
+  resolved "https://registry.npmjs.org/@remix-run/node-fetch-server/-/node-fetch-server-0.13.3.tgz#33105c8e32b0bcc99755b7ed6d641195ca2cd1c2"
+  integrity sha512-UfjOXed/DQteaM5VyTfqTeGpHwyL2J5aoRGY6cydip4tt1ehNNeSwuXCC7AEGE0RWBs/7bgKxYkL/B/+UDe4AA==
 
 "@remix-run/node-fetch-server@^0.14.1":
   version "0.14.2"
@@ -1050,6 +1085,11 @@ is-promise@^4.0.0:
   resolved "https://registry.npmjs.org/is-promise/-/is-promise-4.0.0.tgz#42ff9f84206c1991d26debf520dd5c01042dd2f3"
   integrity sha512-hvpoI6korhJMnej285dSg6nu1+e6uxs7zG3BYAm5byqDsgJNWwxzM6z6iZiAgQR4TJ30JmBTOwqZUw3WlyH3AQ==
 
+isbot@^5.1.25:
+  version "5.2.4"
+  resolved "https://registry.npmjs.org/isbot/-/isbot-5.2.4.tgz#ac68d6537a5ca87ed9c29dcd7fe80a215e6c8e96"
+  integrity sha512-qFPSy82nnxEUrHdKpIQPVpYwsGJqL/+VGWYVYP5c8XMOyRRPDVb1C5ZMwmKs3nB4Evsw/ux0WqHBkf2UUawC1A==
+
 isbot@^5.1.36, isbot@^5.1.40:
   version "5.2.3"
   resolved "https://registry.npmjs.org/isbot/-/isbot-5.2.3.tgz#bbb816ea76e8a47451f7880319dbb98def3634da"
@@ -1557,7 +1597,7 @@ tapable@^2.3.3:
   resolved "https://registry.npmjs.org/tapable/-/tapable-2.3.4.tgz#c05c277006ccba52e04e1bbddff2e189ee48fca8"
   integrity sha512-NHFiWnAbMJxNNpBwiO7jJVGDuqMxT9/oV8v57RR+fgBQShkJil5inGD8/xWy0hjLyHQyX1tu27QANhlz3KBqCg==
 
-tinyglobby@^0.2.16, tinyglobby@^0.2.17:
+tinyglobby@^0.2.10, tinyglobby@^0.2.16, tinyglobby@^0.2.17:
   version "0.2.17"
   resolved "https://registry.npmjs.org/tinyglobby/-/tinyglobby-0.2.17.tgz#562a9a6c9eb2b3b123d39719f9af5bb44fcd7631"
   integrity sha512-wXR/dYpcqKmfWpEdZjiKJOwCNFndD0DMnrW/cYjVGttEkBfVgcLFHoNrlj47mjOVic9yyNu65alsgF4NQyTa2g==
