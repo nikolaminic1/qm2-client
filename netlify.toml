@@ -1,5 +1,5 @@
 [build]
-  command = "yarn build"
+  command = "react-router build"
   publish = "build/client"
 
 [[redirects]]
