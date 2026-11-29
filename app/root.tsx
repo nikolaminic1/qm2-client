@@ -27,7 +27,23 @@ export function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <head>
+        <script
+          async
+          src="https://www.googletagmanager.com/gtag/js?id=G-GTM-5RC5BN65"
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'GTM-5RC5BN65');
+      `,
+          }}
+        />
+
         <meta charSet="utf-8" />
+        <link rel="icon" href="/logo_svg.ico" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <Meta />
         <Links />
