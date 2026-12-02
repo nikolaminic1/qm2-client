@@ -29,7 +29,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <head>
         <script
           async
-          src="https://www.googletagmanager.com/gtag/js?id=G-GTM-5RC5BN65"
+          src="https://www.googletagmanager.com/gtag/js?id=G-GTM-M5M6LSK4"
         />
         <script
           dangerouslySetInnerHTML={{
