@@ -37,7 +37,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
         gtag('js', new Date());
-        gtag('config', 'GTM-5RC5BN65');
+        gtag('config', 'GTM-M5M6LSK4');
       `,
           }}
         />
