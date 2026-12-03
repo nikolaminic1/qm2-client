@@ -23,7 +23,7 @@ export const Home: React.FC = () => {
       {/* Header up  dat  e */}
       <header className="relative w-full max-w-7xl mx-auto px-6 py-6 sm:py-8 flex items-center justify-between z-10">
         <div className="flex items-center gap-3">
-          <img src={logo} className="w-[70px] h-[70px]" />
+          <img src={logo} className="w-[70px] h-[70px]" alt="qm2 Studio Logo" />
         </div>
 
         <a
