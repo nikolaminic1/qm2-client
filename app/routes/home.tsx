@@ -61,7 +61,7 @@ export const Home: React.FC = () => {
 
         <div className="mt-10">
           <a
-            href="https://instagram.com/yourhandle"
+            href="https://www.instagram.com/qm2_designstudio/"
             target="_blank"
             rel="noopener noreferrer"
             className="group inline-flex items-center gap-3 px-6 py-3.5 rounded-2xl bg-white border border-zinc-200 text-zinc-900 font-medium text-sm shadow-xs hover:border-zinc-300 hover:shadow-md transition-all duration-200"
