@@ -104,7 +104,7 @@ export const Home: React.FC = () => {
               aria-label="Instagram"
               className="hover:text-zinc-900 transition-colors"
             >
-              {/* <Instagram className="w-4 h-4 text-zinc-400" /> */}
+              {/* <Instagram className="w-4 h-4 text-zinczinczinc-400" /> */}
             </a>
           </div>
         </div>
