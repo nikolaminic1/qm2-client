@@ -1,8 +1,12 @@
 import type { Route } from "./+types/home";
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Mail, Phone, ArrowUpRight } from "lucide-react";
 import logo from "../assets/logo_svg.svg";
 import { IoLogoInstagram } from "react-icons/io";
+import "~/style/home.css";
+import homeLandingImage from "../assets/home/home-1.jpg";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { Link } from "react-router";
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -11,105 +15,134 @@ export function meta({}: Route.MetaArgs) {
   ];
 }
 
-export const Home: React.FC = () => {
+function ImageBox({ src, alt }: { src: string; alt: string }) {
   return (
-    <div className="relative w-full min-h-[100dvh] flex flex-col justify-between bg-[#FAFAFA] text-zinc-900 font-sans selection:bg-zinc-200 antialiased overflow-x-hidden">
-      {/* Absolute Background Container with strict clipping */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden z-0">
-        <div className="absolute -top-10 right-0 w-[280px] sm:w-[500px] h-[280px] sm:h-[500px] bg-amber-100/40 rounded-full blur-3xl" />
-        <div className="absolute -bottom-10 left-0 w-[280px] sm:w-[600px] h-[280px] sm:h-[600px] bg-slate-100/60 rounded-full blur-3xl" />
+    <div className="absolute inset-0 overflow-hidden">
+      <img src={src} alt={alt} className="h-full w-full object-cover" />
+      <div className="absolute inset-0 bg-black/45" />
+    </div>
+  );
+}
+
+export const Home: React.FC = () => {
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(true);
+
+  const updateScrollButtons = () => {
+    const el = scrollRef.current;
+    if (!el) return;
+    setCanScrollLeft(el.scrollLeft > 0);
+    setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 1);
+  };
+
+  useEffect(() => {
+    updateScrollButtons();
+    window.addEventListener("resize", updateScrollButtons);
+    return () => window.removeEventListener("resize", updateScrollButtons);
+  }, []);
+
+  const scroll = (direction: "left" | "right") => {
+    const el = scrollRef.current;
+    if (!el) return;
+    // Scroll by roughly one card width (or the visible track width)
+    const step = el.firstElementChild
+      ? (el.firstElementChild as HTMLElement).offsetWidth + 16
+      : el.clientWidth;
+
+    el.scrollBy({
+      left: direction === "left" ? -step : step,
+      behavior: "smooth",
+    });
+  };
+
+  return (
+    <>
+      <div className="home-landing-section">
+        {/* Hero Section: guaranteed 100% viewport height */}
+        <section className="relative h-screen w-full overflow-hidden bg-neutral-950">
+          {/* Full-viewport image layer: object-contain keeps the entire image uncropped */}
+          <div className="absolute inset-0 flex h-full w-full items-center justify-center">
+            <img
+              src={"https://ik.imagekit.io/mn3tyrwoq/home/home-1.jpg"}
+              // alt={imageAlt}
+              className="block h-full w-full object-cover"
+            />
+          </div>
+
+          {/* Subtle gradient scrim so white text stays legible */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-transparent"
+          />
+
+          {/* Relative foreground text layer */}
+          <div className="relative z-10 flex h-full w-full flex-col justify-end p-8 text-white">
+            <h1 className="text-4xl font-semibold leading-tight tracking-tight sm:text-5xl md:text-6xl">
+              Nameštaj po meri
+            </h1>
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/90 sm:text-lg md:text-xl">
+              Pružamo usluge dizajna i izrade nameštaja po meri, prilagođenog
+              vašim potrebama i prostoru.
+            </p>
+            <button
+              type="button"
+              // onClick={onCtaClick}
+              className="group mt-6 inline-flex w-fit items-center gap-2.5 rounded-full bg-white px-6 py-3.5 text-base font-medium text-zinc-900 shadow-sm transition-colors hover:bg-zinc-100 sm:px-7 sm:py-4 sm:text-lg"
+            >
+              <span>Zatražite besplatnu ponudu</span>
+              <ArrowUpRight className="h-5 w-5 opacity-70 transition-transform duration-200 ease-out motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5 sm:h-6 sm:w-6" />
+            </button>
+          </div>
+        </section>
       </div>
+      <div>
+        <div className="home-section-2 max-w-7xl mx-auto">
+          <div className="section-description mb-6">
+            <div className="title text-2xl font-semibold text-neutral-900">
+              Section 2
+            </div>
+            <div className="description mt-1 max-w-xl text-sm text-neutral-600">
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
+              eiusmod tempor incididunt ut labore et dolore magna aliqua.
+            </div>
+          </div>
 
-      {/* Header up  dat  e */}
-      <header className="relative w-full max-w-7xl mx-auto px-6 py-6 sm:py-8 flex items-center justify-between z-10">
-        <div className="flex items-center gap-3">
-          <img src={logo} className="w-[70px] h-[70px]" alt="qm2 Studio Logo" />
-        </div>
-
-        <a
-          href="https://www.instagram.com/qm2_designstudio/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-medium rounded-full bg-zinc-900 text-zinc-50 hover:bg-zinc-800 transition-colors shadow-sm"
-        >
-          <span>Kontaktirajte nas</span>
-          <ArrowUpRight className="w-4 h-4 opacity-70" />
-        </a>
-      </header>
-
-      {/* Hero / Main Section */}
-      <main className="relative w-full max-w-4xl mx-auto px-6 py-12 flex-1 flex flex-col justify-center items-center text-center z-10">
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 mb-8 rounded-full bg-zinc-100 border border-zinc-200/80 text-xs font-medium text-zinc-600">
-          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-          Novi sajt u pripremi
-        </div>
-
-        <h1 className="text-4xl sm:text-6xl md:text-7xl font-light tracking-tight text-zinc-900 max-w-3xl leading-[1.1]">
-          Nešto izvanredno{" "}
-          <span className="font-serif italic font-normal text-zinc-800">
-            stiže uskoro
-          </span>
-          .
-        </h1>
-
-        <p className="mt-6 text-base sm:text-lg text-zinc-500 max-w-xl font-normal leading-relaxed">
-          {/* We are currently building our new digital space. In the meantime,
-          explore our recent work and portfolio updates on Instagram. */}
-          Trenutno radimo na izradi našeg novog digitalnog prostora. U
-          međuvremenu možete pogledati neke od radova na instagram stranici.
-        </p>
-
-        <div className="mt-10">
-          <a
-            href="https://www.instagram.com/qm2_designstudio/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group inline-flex items-center gap-3 px-6 py-3.5 rounded-2xl bg-white border border-zinc-200 text-zinc-900 font-medium text-sm shadow-xs hover:border-zinc-300 hover:shadow-md transition-all duration-200"
-          >
-            <IoLogoInstagram className="w-5 h-5" />
-
-            {/* <Instagram className="w-5 h-5 text-zinc-700 group-hover:scale-110 transition-transform duration-200" /> */}
-            <span>Istražite projekte na Instagramu</span>
-            <ArrowUpRight className="w-4 h-4 text-zinc-400 group-hover:text-zinc-900 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-200" />
-          </a>
-        </div>
-      </main>
-
-      {/* Footer */}
-      <footer className="relative w-full max-w-7xl mx-auto px-6 py-6 sm:py-8 border-t border-zinc-200/60 z-10">
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-zinc-500">
-          <p>© {new Date().getFullYear()} qm2 Studio. Sva prava zadržana.</p>
-
-          <div className="flex flex-wrap items-center justify-center gap-6">
-            <a
-              href="tel:+1234567890"
-              className="inline-flex items-center gap-2 hover:text-zinc-900 transition-colors"
-            >
-              <Phone className="w-4 h-4 text-zinc-400" />
-              <span>+381 65 9338131</span>
-            </a>
-
-            <a
-              href="mailto:contact@example.com"
-              className="inline-flex items-center gap-2 hover:text-zinc-900 transition-colors"
-            >
-              <Mail className="w-4 h-4 text-zinc-400" />
-              <span>office@qm2studio.com</span>
-            </a>
-
-            <a
-              href="https://www.instagram.com/qm2_designstudio/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Instagram"
-              className="hover:text-zinc-900 transition-colors"
-            >
-              {/* <Instagram className="w-4 h-4 text-zinczinczinc-400" /> */}
-            </a>
+          <div className="cards flex overflow-x-auto snap-x snap-mandatory scroll-smooth gap-4 pb-2 touch-pan-x [-webkit-overflow-scrolling:touch] [&::-webkit-scrollbar]:hidden [scrollbar-width:none]">
+            {[1, 2, 3, 4, 5, 6, 7, 8].map((card) => (
+              <Link
+                key={card}
+                to={`/catalog/${card}`}
+                className="group card shrink-0 snap-start basis-full sm:basis-[calc(50%-0.5rem)] md:basis-[calc(33.333%-0.667rem)] lg:basis-[calc(25%-0.75rem)] block focus:outline-none"
+              >
+                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-neutral-100">
+                  <img
+                    src="https://ik.imagekit.io/mn3tyrwoq/home/home-1.jpg"
+                    alt="Landing"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+                <h3 className="mt-2.5 text-sm font-medium text-neutral-900 transition-colors group-hover:text-neutral-600">
+                  Card {card}
+                </h3>
+              </Link>
+            ))}
           </div>
         </div>
-      </footer>
-    </div>
+      </div>
+
+      <div className="home-section-3 bg-amber-50">
+        <div className="section-description max-w-7xl mx-auto">
+          <div className="title text-2xl font-semibold text-neutral-900">
+            Section 3
+          </div>
+          <div className="description mt-1 max-w-xl text-sm text-neutral-600">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
+            eiusmod tempor incididunt ut labore et dolore magna aliqua.
+          </div>
+        </div>
+      </div>
+    </>
   );
 };
 

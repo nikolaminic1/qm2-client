@@ -9,6 +9,8 @@ import {
 
 import type { Route } from "./+types/root";
 import "./app.css";
+import { StoreProvider } from "./store/StoreProvider";
+import { AnalyticsScripts } from "./features/analytics/AnalyticsScripts";
 
 export const links: Route.LinksFunction = () => [
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -32,12 +34,18 @@ export function Layout({ children }: { children: React.ReactNode }) {
           src="https://www.googletagmanager.com/gtag/js?id=G-GTM-5RC5BN65"
         />
         <script
+          async
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-TJM8MXRS"
+        ></script>
+
+        <script
           dangerouslySetInnerHTML={{
             __html: `
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
         gtag('js', new Date());
         gtag('config', 'GTM-5RC5BN65');
+        gtag('config', 'GTM-TJM8MXRS');
       `,
           }}
         />
@@ -49,7 +57,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Links />
       </head>
       <body>
-        {children}
+        <StoreProvider>{children}</StoreProvider>
+        <AnalyticsScripts />
         <ScrollRestoration />
         <Scripts />
       </body>
