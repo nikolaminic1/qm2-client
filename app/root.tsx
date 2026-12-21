@@ -27,10 +27,15 @@ export function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <head>
-        <script
+            <script
           async
           src="https://www.googletagmanager.com/gtag/js?id=G-GTM-5RC5BN65"
         />
+        <script
+          async
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-TJM8MXRS"
+        ></script>
+
         <script
           dangerouslySetInnerHTML={{
             __html: `
@@ -38,6 +43,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         function gtag(){dataLayer.push(arguments);}
         gtag('js', new Date());
         gtag('config', 'GTM-5RC5BN65');
+        gtag('config', 'GTM-TJM8MXRS');
       `,
           }}
         />
