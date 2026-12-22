@@ -1,14 +1,25 @@
 // app/features/navigation/components/Footer.tsx
 export function Footer() {
   return (
-    <footer className="px-8 py-4 text-sm text-neutral-500">
-      <div className="mx-auto flex items-center justify-between max-w-[1460px]">
-        {/* <div className="mx-auto flex max-w-7xl items-center justify-between py-4"></div> */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-zinc-500">
-          logo
-        </div>
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-zinc-500">
-          logo
+    <footer className="bg-blue-500 py-10">
+      <div className="section-description max-w-7xl mx-auto">
+        <div className="flex justify-between items-center">
+          <div>
+            <div>logo</div>
+            <div className="info">
+              <div>tel</div>
+              <div>email</div>
+            </div>
+          </div>
+
+          <div>
+            <div className="flex gap-20">
+              <div>usluge</div>
+              <div>nav</div>
+            </div>
+            <div>social</div>
+            <div>copyright</div>
+          </div>
         </div>
       </div>
     </footer>

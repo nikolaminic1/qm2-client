@@ -97,8 +97,8 @@ export const Home: React.FC = () => {
         </section>
       </div>
       <div>
-        <div className="home-section-2 max-w-7xl mx-auto">
-          <div className="section-description mb-6">
+        <div className="home-section-2 max-w-7xl mx-auto py-10">
+          <div className="section-description mb-6 ">
             <div className="title text-2xl font-semibold text-neutral-900">
               Section 2
             </div>
@@ -131,7 +131,55 @@ export const Home: React.FC = () => {
         </div>
       </div>
 
-      <div className="home-section-3 bg-amber-50">
+      <div className="home-section-3 bg-yellow-500 py-10">
+        <div className="section-description max-w-7xl mx-auto">
+          <div className="title text-2xl font-semibold text-neutral-900">
+            Section 3
+          </div>
+          <div className="description mt-1 max-w-xl text-sm text-neutral-600">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
+            eiusmod tempor incididunt ut labore et dolore magna aliqua.
+          </div>
+        </div>
+      </div>
+
+      <div className="home-section-3 bg-amber-500 py-10">
+        <div className="section-description max-w-7xl mx-auto">
+          <div className="title text-2xl font-semibold text-neutral-900">
+            Section 3
+          </div>
+          <div className="description mt-1 max-w-xl text-sm text-neutral-600">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
+            eiusmod tempor incididunt ut labore et dolore magna aliqua.
+          </div>
+        </div>
+      </div>
+
+      <div className="home-section-3 bg-green-500 py-10">
+        <div className="section-description max-w-7xl mx-auto">
+          <div className="title text-2xl font-semibold text-neutral-900">
+            Section 3
+          </div>
+          <div className="description mt-1 max-w-xl text-sm text-neutral-600">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
+            eiusmod tempor incididunt ut labore et dolore magna aliqua.
+          </div>
+        </div>
+      </div>
+
+      <div className="home-section-3 bg-blue-500 py-10">
+        <div className="section-description max-w-7xl mx-auto">
+          <div className="title text-2xl font-semibold text-neutral-900">
+            Section 3
+          </div>
+          <div className="description mt-1 max-w-xl text-sm text-neutral-600">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
+            eiusmod tempor incididunt ut labore et dolore magna aliqua.
+          </div>
+        </div>
+      </div>
+
+      <div className="home-section-3 bg-red-500 py-10">
         <div className="section-description max-w-7xl mx-auto">
           <div className="title text-2xl font-semibold text-neutral-900">
             Section 3
