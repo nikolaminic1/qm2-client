@@ -9,6 +9,8 @@ import {
 
 import type { Route } from "./+types/root";
 import "./app.css";
+import { StoreProvider } from "./store/StoreProvider";
+import { AnalyticsScripts } from "./features/analytics/AnalyticsScripts";
 
 export const links: Route.LinksFunction = () => [
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -55,7 +57,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Links />
       </head>
       <body>
-        {children}
+        <StoreProvider>{children}</StoreProvider>
+        <AnalyticsScripts />
         <ScrollRestoration />
         <Scripts />
       </body>
